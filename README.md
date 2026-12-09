@@ -85,3 +85,18 @@ Open `http://localhost:5173` in your browser.
 - **Multi-Frame Fall Confirmation:** A single frame never triggers a confirmed fall. Confirmed falls require `torso_angle > 55°` and `aspect_ratio > 0.9` sustained across both `min_consecutive_frames` (default `8`) and `fall_duration` (default `1.5s`).
 - **Experimental Face Threshold:** Face matching preserves `threshold = 0.90` from `recognize_face.py`, labeled **Experimental** in the UI and configurable in **Face Management** and **Thresholds & Calibration**.
 - **Normal Activity Calibration:** Always test sitting, bending, and controlled lying down in Live Monitoring before relying on the configured thresholds in a given room.
+
+## Vercel Frontend-Only Deployment
+
+The Python AI backend (`backend/`, PyTorch, CUDA, YOLO11, FaceNet, OpenCV) exceeds Vercel's 500 MB serverless limit and is excluded via `.vercelignore`. Deploy only the static React/Vite app (`frontend/`) on Vercel while running the Python AI backend locally (or on a GPU machine exposed over HTTPS):
+
+1. In the **Vercel Dashboard**, import this repository.
+2. Under **Settings → Build & Development Settings**:
+   - Set **Root Directory** to `frontend` (recommended), or leave at `.` (root `vercel.json` + `.vercelignore` also enforce frontend-only Vite builds).
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+3. Under **Settings → Environment Variables**, add:
+   - `VITE_API_BASE_URL` = your reachable HTTPS backend URL (e.g., via Cloudflare Tunnel / ngrok pointing to `http://127.0.0.1:5000`).
+4. Deploy.
+

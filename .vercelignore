@@ -1,0 +1,18 @@
+# Exclude Python backend, AI models, face data, and local environments from Vercel builds
+backend/
+data/
+database/
+.venv/
+venv/
+__pycache__/
+*.py
+*.pyc
+*.pyo
+*.pt
+*.npy
+*.db
+*.txt
+
+# Exclude local frontend build/dependency caches (Vercel runs npm install & vite build)
+frontend/node_modules/
+frontend/dist/

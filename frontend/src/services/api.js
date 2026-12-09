@@ -1,12 +1,18 @@
-const API_BASE = import.meta.env.VITE_API_BASE || '';
+const RAW_API_BASE =
+  import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_BASE || '';
+const API_BASE = RAW_API_BASE.replace(/\/+$/, '');
 
 async function request(path, options = {}) {
+  const defaultHeaders = options.body
+    ? { 'Content-Type': 'application/json' }
+    : {};
+
   const res = await fetch(`${API_BASE}${path}`, {
+    ...options,
     headers: {
-      'Content-Type': 'application/json',
+      ...defaultHeaders,
       ...(options.headers || {}),
     },
-    ...options,
   });
 
   const contentType = res.headers.get('content-type') || '';
